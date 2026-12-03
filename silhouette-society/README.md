@@ -52,3 +52,16 @@ js/pages/*.js             one script per page                 → later: Next.js
 - `js/data/rules.js` can be copied over as-is (export the object).
 - `js/lib/*` become small modules. Storage, analytics and email already sit behind one function each, so Supabase, PostHog and Klaviyo can replace them without touching the pages.
 - Stripe is not wired in yet. The membership buttons are placeholders.
+
+## Logo
+
+Files live in `assets/logo/`:
+
+- `logo-light.svg`: full logo for light backgrounds (the posing woman in front of a pale SS)
+- `logo-dark.svg`: full logo on black, with a Champagne SS
+- `mark.svg`: the figure on its own
+- `icon.svg`: the browser tab and app icon
+
+The header and footer draw the figure inline from `js/components/layout.js` (`MARK`), so it takes the text colour.
+
+The logo text uses Instrument Serif. Before sending the SVGs to a printer, convert the text to outlines in a design tool.

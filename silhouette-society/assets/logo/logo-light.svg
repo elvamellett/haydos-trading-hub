@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" role="img" aria-label="The Silhouette Society">
+<rect width="660" height="400" fill="#F3F1EC"/><text x="190" y="380" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-style="italic" font-size="430" fill="#E2DED7" letter-spacing="-40">SS</text>
+<g transform="translate(92 6) scale(0.98)"><ellipse cx="100" cy="40" rx="60" ry="8" fill="#0B0B0B"/><path d="M78 40 Q80 12 100 11 Q120 12 122 40 Z" fill="#0B0B0B"/><circle cx="100" cy="52" r="15" fill="#0B0B0B"/><rect x="95" y="60" width="10" height="16" fill="#0B0B0B"/><path d="M105 72 L128 80 C134 110 136 150 134 196 L127 198 C126 160 124 124 120 104 C118 124 114 140 112 152 C120 170 124 180 124 190 L140 384 L104 384 L101 236 L99 236 L96 384 L60 384 L76 190 C76 180 80 170 88 152 C86 140 82 124 80 104 L60 134 L82 164 L80 176 L44 140 C52 110 60 88 72 80 L95 72 Z" fill="#0B0B0B"/></g>
+<text x="382" y="138" font-family="Inter, sans-serif" font-weight="600" font-size="13" letter-spacing="3" fill="#6B6660">THE</text>
+<text x="380" y="190" font-family="Instrument Serif, Georgia, serif" font-size="58" fill="#0B0B0B">Silhouette</text>
+<text x="380" y="244" font-family="Instrument Serif, Georgia, serif" font-style="italic" font-size="58" fill="#0B0B0B">Society</text>
+</svg>
