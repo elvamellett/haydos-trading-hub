@@ -22,8 +22,8 @@
 
   var sizes = document.getElementById("size-teaser-links");
   if (sizes && window.SS.SIZES) {
-    sizes.innerHTML = window.SS.SIZES.categories.map(function (c) {
-      return '<a class="size-link" href="shop-my-size.html?need=' + c.id + '">' + window.SS.icons.svg(c.icon) +
+    sizes.innerHTML = window.SS.SIZES.categories.filter(function (c) { return c.featured; }).map(function (c) {
+      return '<a class="size-link" href="shop-my-size.html?need=' + c.id + '">' + window.SS.icons.category(c) +
         '<span><strong>' + c.name + '</strong><br><span class="small muted">' + c.range + "</span></span></a>";
     }).join("") + '<a class="btn" href="shop-my-size.html">See all brands</a>';
   }

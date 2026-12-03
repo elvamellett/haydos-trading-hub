@@ -13,13 +13,13 @@ Plain HTML, CSS and JavaScript. No backend, logins or payments yet.
 | Results | `results.html` (add `?example=1` to see a sample result) |
 | Body shapes | `body-shapes.html` |
 | Style guide: jeans | `guides/jeans.html` |
-| Shop my size | `shop-my-size.html` (add `?need=small-feet`, `large-feet` or `small-waist` to open on one) |
+| Shop my size | `shop-my-size.html` (add e.g. `?need=small-feet` to open on one size) |
 | Journal | `journal/index.html`, `journal/hem-lengths.html`, `journal/longer-legs.html` |
 
 ## Where to edit things
 
 - **All quiz wording, style rules and outfit logic:** `js/data/rules.js`. Edit the text in quotes; leave the ids alone.
-- **Shop my size brands:** `js/data/sizes.js`. Copy a brand block to add one. Every size range there came from a quick web search — check each on the brand's own site and fill in `checked` with the date before going live.
+- **Shop my size questions and brands:** `js/data/sizes.js`. The shoe follow-up is asked for UK 3 and under or UK 9 and over (`smallMax` / `largeMin`). Copy a brand block to add a brand, or a category to add a new fit option. Every size range there came from a quick web search — check each on the brand's own site and fill in `checked` with the date before going live.
 - **Neckline for "neck and chin":** in `js/data/rules.js`, set `settings.neckLead` to `"turtleneck"` or `"vneck"`.
 - **Colours, fonts, spacing:** the top of `css/styles.css`.
 - **Header and footer (all pages):** `js/components/layout.js`.

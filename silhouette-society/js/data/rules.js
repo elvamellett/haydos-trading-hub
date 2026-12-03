@@ -25,18 +25,13 @@ window.SS.RULES = {
   },
 
   /* ------------------------------------------------------------------- QUIZ: GOAL */
-  // People can pick more than one. "size" adds the "Shop my size" question.
+  // People can pick more than one. "size" adds the Shop my size questions (see js/data/sizes.js).
   goals: [
     { id: "shape",   label: "Dress for my shape",       note: "" },
     { id: "capsule", label: "Build a capsule wardrobe", note: "Coming soon" },
     { id: "size",    label: "Shop my size",             note: "", hint: "Small feet, larger feet or a small waist" }
   ],
 
-  // Wording for the "Shop my size" question (options come from js/data/sizes.js)
-  sizeQuestion: {
-    title: "Is anything hard to find in your size?",
-    help: "Pick any that apply. We'll show you brands that stock them."
-  },
 
   /* ------------------------------------------------------------------- QUIZ: HEIGHT
      band: petite / regular / tall. scale: how tall the figure is drawn. */

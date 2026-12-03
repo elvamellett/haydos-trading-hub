@@ -16,6 +16,7 @@
   var lastPointer = 0;
   var MAX_PICKS = 3;
 
+  function wantsSize() { return (answers.goals || []).indexOf("size") > -1; }
   function shapeForFigures() { return answers.shape || "rectangle"; }
 
 
@@ -66,13 +67,27 @@
             media: sil.svg({ shape: shapeForFigures(), highlight: [o.id], label: "" }) };
         });
       } },
-    { key: "sizeNeeds", type: "multi", optional: true, cols: "",
-      title: R.sizeQuestion.title, help: R.sizeQuestion.help,
-      show: function () { return (answers.goals || []).indexOf("size") > -1; },
-      max: S.categories.length,
+    { key: "shoeSize", type: "single", cols: "cols-4",
+      title: S.shoeQuestion.title, help: S.shoeQuestion.help,
+      show: wantsSize,
       options: function () {
-        return S.categories.map(function (c) {
-          return { id: c.id, label: c.name, sub: c.range, media: window.SS.icons.svg(c.icon) };
+        return S.shoeQuestion.sizes.map(function (z) {
+          return { id: z.id, label: z.label, compact: true, media: window.SS.icons.shoe(0.62 + (z.uk - 1) * 0.04) };
+        });
+      } },
+    { key: "shoeHard", type: "single", cols: "cols-1",
+      title: S.shoeFollowUp.title, help: S.shoeFollowUp.help,
+      show: function () { return wantsSize() && window.SS.askShoeFollowUp(answers.shoeSize); },
+      options: function () {
+        return S.shoeFollowUp.options.map(function (o) { return { id: o.id, label: o.label, textOnly: true }; });
+      } },
+    { key: "fitNeeds", type: "multi", optional: true, cols: "",
+      title: S.fitQuestion.title, help: S.fitQuestion.help,
+      show: wantsSize,
+      max: 99,
+      options: function () {
+        return S.categories.filter(function (c) { return c.quiz === "fit"; }).map(function (c) {
+          return { id: c.id, label: c.name, sub: c.range, compact: true, media: window.SS.icons.category(c, "fit-sil") };
         });
       } },
     { key: "email", type: "email", title: "Where should we send your results?", help: "We'll show them on the next screen too." }
@@ -201,7 +216,8 @@
     store.set("quiz", answers);
     nextBtn.disabled = true;
     window.SS.email.submit(value, answers.marketing, answers).then(function () {
-      if ((answers.goals || []).indexOf("size") === -1) answers.sizeNeeds = [];
+      if (!wantsSize()) { answers.shoeSize = null; answers.shoeHard = null; answers.fitNeeds = []; }
+      if (!window.SS.askShoeFollowUp(answers.shoeSize)) answers.shoeHard = null;
       store.set("quiz", answers);
       window.SS.track("quiz_completed", { shape: answers.shape, height: answers.height, goals: answers.goals });
       window.location.href = "results.html";

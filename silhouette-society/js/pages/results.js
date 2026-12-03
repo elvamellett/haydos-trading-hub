@@ -5,7 +5,7 @@
   var el = document.getElementById("results");
 
   var EXAMPLE = {
-    goals: ["shape", "size"], sizeNeeds: ["small-feet"], height: "5-0-5-2", shape: "pear", side: "flat", torso: "balanced",
+    goals: ["shape", "size"], shoeSize: "2", shoeHard: "yes", fitNeeds: ["small-waist"], height: "5-0-5-2", shape: "pear", side: "flat", torso: "balanced",
     showOff: ["waist"], playDown: ["neck", "thighs", "arms"]
   };
 
@@ -28,10 +28,7 @@
   var bandId = res.height.band;
   var goals = a.goals || (a.goal === "both" ? ["shape", "capsule"] : [a.goal]);
   var capsule = goals.indexOf("capsule") > -1;
-  var S = window.SS.SIZES;
-  var needs = (a.sizeNeeds || []).map(function (id) {
-    return S.categories.filter(function (c) { return c.id === id; })[0];
-  }).filter(Boolean);
+  var needs = window.SS.matchSizes(a);
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
@@ -84,7 +81,7 @@
         '<p class="eyebrow">Shop my size</p><h2>Brands that stock your size</h2>' +
         '<div class="size-picks">' + needs.map(function (c) {
           return "<div>" +
-            '<div class="size-head">' + window.SS.icons.svg(c.icon) +
+            '<div class="size-head">' + window.SS.icons.category(c) +
               '<div><h3 class="mb-0">' + esc(c.name) + '</h3><p class="eyebrow mb-0">' + esc(c.range) + "</p></div></div>" +
             '<ul class="link-list">' + c.brands.filter(function (b) { return b.name.charAt(0) !== "["; }).slice(0, 3).map(function (b) {
               return '<li><a href="shop-my-size.html?need=' + c.id + '">' + esc(b.name) +

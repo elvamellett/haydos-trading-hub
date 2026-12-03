@@ -35,7 +35,7 @@
       return active.length === 0 || active.indexOf(c.id) > -1;
     }).map(function (c) {
       return '<section class="size-group" id="' + c.id + '" aria-labelledby="h-' + c.id + '">' +
-        '<div class="size-head">' + icons.svg(c.icon) +
+        '<div class="size-head">' + icons.category(c) +
           '<div><h2 id="h-' + c.id + '">' + esc(c.name) + '</h2><p class="eyebrow mb-0">' + esc(c.range) + "</p></div></div>" +
         '<div class="callout"><p>' + esc(c.tip) + "</p></div>" +
         '<div class="grid grid-2">' + c.brands.map(brandHTML).join("") + "</div>" +

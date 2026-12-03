@@ -9,6 +9,19 @@ window.SS = window.SS || {};
     "shoe-small": '<g transform="translate(9 10) scale(.68)">' + heel + "</g>",
     "shoe-large": heel,
     waist: '<path d="M14 8h28l4 40H35l-7-24-7 24H10z"/><path d="M14 14h28"/>',
+    // Heel drawn at a size that grows with the shoe size (for the shoe-size cards)
+    shoe: function (scale) {
+      return '<svg class="goal-icon" viewBox="0 0 56 56" aria-hidden="true" focusable="false">' +
+        '<g transform="translate(28 46) scale(' + scale + ') translate(-28 -46)">' + heel + "</g></svg>";
+    },
+    // Picture for a Shop my size category: a silhouette with the area marked, or a line icon
+    category: function (c, cls) {
+      if (c.figure && window.SS.silhouette) {
+        return window.SS.silhouette.svg({ shape: c.figure.shape, torso: c.figure.torso,
+          highlight: c.figure.highlight, label: "", className: cls || "cat-sil" });
+      }
+      return this.svg(c.icon);
+    },
     svg: function (name, cls) {
       return '<svg class="' + (cls || "goal-icon") + '" viewBox="0 0 56 56" aria-hidden="true" focusable="false">' + (this[name] || "") + "</svg>";
     }
