@@ -1,0 +1,123 @@
+/* Results page: silhouette, rules, outfit formula, video, try-on placeholder, membership.
+   Add ?example=1 to the URL to preview with sample answers. */
+(function () {
+  var R = window.SS.RULES, sil = window.SS.silhouette;
+  var el = document.getElementById("results");
+
+  var EXAMPLE = {
+    goal: "shape", height: "5-0-5-2", shape: "pear", side: "flat", torso: "balanced",
+    showOff: ["waist"], playDown: ["neck", "thighs", "arms"]
+  };
+
+  var isExample = /[?&]example=1/.test(window.location.search);
+  var a = isExample ? EXAMPLE : window.SS.storage.get("quiz");
+
+  if (!a || !a.shape || !a.height) {
+    el.innerHTML =
+      '<section class="wrap narrow empty">' +
+        '<p class="eyebrow">Your results</p>' +
+        "<h1>Let's find your fit</h1>" +
+        '<p class="lead center-block">Take the two-minute quiz and your results will appear here.</p>' +
+        '<p><a class="btn" href="quiz.html">Find your fit</a></p>' +
+        '<p><a class="text-link" href="results.html?example=1">See an example result</a></p>' +
+      "</section>";
+    return;
+  }
+
+  var res = window.SS.outfit.build(a);
+  var bandId = res.height.band;
+  var capsule = a.goal === "capsule" || a.goal === "both";
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  var html = "";
+
+  // 1. Silhouette + shape
+  html +=
+    '<section class="result-hero bone"><div class="wrap result-grid">' +
+      '<div class="result-figure">' + sil.svg({ shape: a.shape, torso: a.torso, label: "Your silhouette: " + res.shape.name }) + "</div>" +
+      "<div>" +
+        '<p class="eyebrow">' + (isExample ? "Example result" : "Your results") + "</p>" +
+        "<h1>" + esc(res.shape.name) + "</h1>" +
+        '<p class="lead">' + esc(res.shape.summary) + "</p>" +
+        '<div class="result-meta">' +
+          '<span class="tag">' + esc(res.band.name) + "</span>" +
+          '<span class="tag">' + esc(res.height.label) + "</span>" +
+          (R.sideProfiles[a.side] ? '<span class="tag">' + esc(R.sideProfiles[a.side].name) + "</span>" : "") +
+          (R.torso[a.torso] ? '<span class="tag">' + esc(R.torso[a.torso].name) + "</span>" : "") +
+        "</div>" +
+        (capsule ? '<p class="small muted mt-24">' + esc(R.results.capsuleNote) + "</p>" : "") +
+      "</div>" +
+    "</div></section>";
+
+  // 2. Personal rules
+  html +=
+    '<section class="section"><div class="wrap narrow">' +
+      '<p class="eyebrow">Your rules</p><h2>' + res.rules.length + " rules for you</h2>" +
+      '<ol class="rules">' + res.rules.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ol>" +
+    "</div></section>";
+
+  // 3. Outfit formula (shown top → shoe; built bottom first)
+  html +=
+    '<section class="section bone"><div class="wrap">' +
+      '<div class="section-head"><p class="eyebrow">Your outfit formula</p><h2>One outfit, head to toe</h2>' +
+      '<p class="outfit-order">We start with the bottom, then build the top, coat and shoe around it.</p></div>' +
+      '<div class="outfit">' + res.outfit.map(function (item) {
+        return '<article class="card card-outline outfit-item">' +
+          '<p class="eyebrow">' + item.label + "</p>" +
+          "<h3>" + esc(item.text) + "</h3>" +
+          (item.why ? "<p>" + esc(item.why) + "</p>" : "") +
+          (item.note ? '<p class="note">' + esc(item.note) + "</p>" : "") +
+        "</article>";
+      }).join("") + "</div>" +
+    "</div></section>";
+
+  // 4. TikTok matched to shape
+  html +=
+    '<section class="section"><div class="wrap narrow">' +
+      '<p class="eyebrow">Watch</p><h2>Styling a ' + esc(res.shape.name.toLowerCase()) + " shape</h2>" +
+      '<div class="videos" data-tiktok-shape="' + esc(a.shape) + '"><div data-tiktok="' + esc(res.shape.tiktok) + '"></div></div>' +
+    "</div></section>";
+
+  // 5. Future interactive try-on figure (members)
+  html +=
+    '<section class="section-tight"><div class="wrap">' +
+      '<div class="tryon dark">' +
+        '<div class="tryon-figure">' + sil.svg({ shape: a.shape, torso: a.torso, label: "Try-on figure preview" }) + "</div>" +
+        "<div>" +
+          '<p class="eyebrow">Members · Coming soon</p>' +
+          "<h2>Try it on your silhouette</h2>" +
+          "<p>[PLACEHOLDER: interactive try-on figure] Pick tops, bottoms, coats and shoes and see them on your own shape, each with a rating.</p>" +
+          '<div class="tryon-tabs" role="group" aria-label="Try-on categories (coming soon)">' +
+            ["Tops", "Bottoms", "Coats", "Shoes"].map(function (t) {
+              return '<button type="button" class="btn btn-outline" aria-disabled="true" disabled>' + t + "</button>";
+            }).join("") +
+          "</div>" +
+          '<ul class="ratings" aria-label="Rating key">' +
+            "<li>Green · works for you</li><li>Amber · works with a tweak</li><li>Red · try something else</li>" +
+          "</ul>" +
+        "</div>" +
+      "</div>" +
+    "</div></section>";
+
+  // 6. Membership teaser
+  html +=
+    '<section class="section"><div class="wrap">' +
+      '<div class="member dark">' +
+        '<div><p class="eyebrow">Membership · Coming soon</p><h2>Get more from your shape</h2>' +
+          '<p class="price">€4<small> / month</small></p></div>' +
+        "<div><ul>" +
+          "<li>The try-on figure for tops, bottoms, coats and shoes</li>" +
+          "<li>Every style guide, matched to your results</li>" +
+          "<li>[MEMBERSHIP BENEFIT]</li>" +
+        "</ul>" +
+        '<button type="button" class="btn" disabled aria-disabled="true">Join — coming soon</button>' +
+        '<p class="small mt-24">' + (isExample ? "Take the quiz to join the list." : "You\'re on the list. We\'ll email you when membership opens.") + "</p></div>" +
+      "</div>" +
+      '<p class="center mt-40"><a class="text-link" href="quiz.html">Retake the quiz</a> · <a class="text-link" href="body-shapes.html">Read about all five shapes</a></p>' +
+    "</div></section>";
+
+  el.innerHTML = html;
+  window.SS.video.hydrate(el);
+  window.SS.track("results_viewed", { shape: a.shape, band: bandId, example: isExample });
+})();

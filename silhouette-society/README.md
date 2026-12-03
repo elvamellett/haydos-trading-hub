@@ -1,0 +1,44 @@
+# Silhouette Society — first draft
+
+Plain HTML, CSS and JavaScript. No backend, logins or payments yet.
+
+## Pages
+
+| Page | File |
+|---|---|
+| Homepage | `index.html` |
+| Quiz | `quiz.html` |
+| Results | `results.html` (add `?example=1` to see a sample result) |
+| Body shapes | `body-shapes.html` |
+| Style guide: jeans | `guides/jeans.html` |
+| Journal | `journal/index.html`, `journal/hem-lengths.html`, `journal/longer-legs.html` |
+
+## Where to edit things
+
+- **All quiz wording, style rules and outfit logic:** `js/data/rules.js`. Edit the text in quotes; leave the ids alone.
+- **Neckline for "neck and chin":** in `js/data/rules.js`, set `settings.neckLead` to `"turtleneck"` or `"vneck"`.
+- **Colours, fonts, spacing:** the top of `css/styles.css`.
+- **Header and footer (all pages):** `js/components/layout.js`.
+- **TikTok placeholders:** any `<div data-tiktok="...">`. Put the label in the quotes. Real embeds will go in `js/components/video.js`.
+
+## Folder layout
+
+```
+css/styles.css            design tokens + all styles (mobile-first)
+js/data/rules.js          ALL editable wording and rules
+js/lib/silhouette.js      draws the body silhouettes as inline SVG
+js/lib/outfit.js          turns quiz answers into rules + outfit (bottom → top → coat → shoe)
+js/lib/storage.js         saves quiz answers on the device   → later: Supabase
+js/lib/analytics.js       SS.track(...) stub                  → later: PostHog
+js/lib/email.js           email sign-up stub                  → later: Klaviyo
+js/components/layout.js   shared header + footer              → later: Next.js layout
+js/components/video.js    TikTok placeholders
+js/pages/*.js             one script per page                 → later: Next.js pages
+```
+
+## Moving to Next.js later
+
+- Each HTML page becomes a route (`/quiz`, `/results`, `/guides/jeans`, `/journal/...`).
+- `js/data/rules.js` can be copied over as-is (export the object).
+- `js/lib/*` become small modules. Storage, analytics and email already sit behind one function each, so Supabase, PostHog and Klaviyo can replace them without touching the pages.
+- Stripe is not wired in yet. The membership buttons are placeholders.
