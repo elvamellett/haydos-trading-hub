@@ -13,11 +13,13 @@ Plain HTML, CSS and JavaScript. No backend, logins or payments yet.
 | Results | `results.html` (add `?example=1` to see a sample result) |
 | Body shapes | `body-shapes.html` |
 | Style guide: jeans | `guides/jeans.html` |
+| Shop my size | `shop-my-size.html` (add `?need=small-feet`, `large-feet` or `small-waist` to open on one) |
 | Journal | `journal/index.html`, `journal/hem-lengths.html`, `journal/longer-legs.html` |
 
 ## Where to edit things
 
 - **All quiz wording, style rules and outfit logic:** `js/data/rules.js`. Edit the text in quotes; leave the ids alone.
+- **Shop my size brands:** `js/data/sizes.js`. Copy a brand block to add one. Every size range there came from a quick web search — check each on the brand's own site and fill in `checked` with the date before going live.
 - **Neckline for "neck and chin":** in `js/data/rules.js`, set `settings.neckLead` to `"turtleneck"` or `"vneck"`.
 - **Colours, fonts, spacing:** the top of `css/styles.css`.
 - **Header and footer (all pages):** `js/components/layout.js`.
@@ -28,6 +30,7 @@ Plain HTML, CSS and JavaScript. No backend, logins or payments yet.
 ```
 css/styles.css            design tokens + all styles (mobile-first)
 js/data/rules.js          ALL editable wording and rules
+js/data/sizes.js          Shop my size categories + brands
 js/lib/silhouette.js      draws the body silhouettes as inline SVG
 js/lib/outfit.js          turns quiz answers into rules + outfit (bottom → top → coat → shoe)
 js/lib/storage.js         saves quiz answers on the device   → later: Supabase

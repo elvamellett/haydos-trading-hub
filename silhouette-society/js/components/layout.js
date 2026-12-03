@@ -11,6 +11,7 @@ window.SS = window.SS || {};
     { id: "quiz", href: "quiz.html", label: "Find your fit" },
     { id: "shapes", href: "body-shapes.html", label: "Body shapes" },
     { id: "guides", href: "guides/jeans.html", label: "Style guides" },
+    { id: "size", href: "shop-my-size.html", label: "Shop my size" },
     { id: "journal", href: "journal/index.html", label: "Journal" }
   ];
 

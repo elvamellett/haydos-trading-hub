@@ -1,7 +1,7 @@
 /* Quiz: one question per screen, tap-to-pick cards, email at the end.
    Question wording and options come from js/data/rules.js. */
 (function () {
-  var R = window.SS.RULES, sil = window.SS.silhouette, store = window.SS.storage;
+  var R = window.SS.RULES, S = window.SS.SIZES, sil = window.SS.silhouette, store = window.SS.storage;
   var form = document.getElementById("quiz");
   var nextBtn = document.getElementById("quiz-next");
   var backBtn = document.getElementById("quiz-back");
@@ -11,23 +11,19 @@
   var noteEl = document.getElementById("pick-note");
 
   var answers = store.get("quiz") || {};
+  if (answers.goal && !answers.goals) answers.goals = answers.goal === "both" ? ["shape", "capsule"] : [answers.goal];
   var current = 0;
   var lastPointer = 0;
   var MAX_PICKS = 3;
 
   function shapeForFigures() { return answers.shape || "rectangle"; }
 
-  var ICONS = {
-    shape: '<svg class="goal-icon" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 10a4 4 0 1 1 4 4c-2 0-4 1.5-4 4v2M28 20 8 38h40L28 20Z"/></svg>',
-    capsule: '<svg class="goal-icon" viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="8" width="17" height="17" rx="4"/><rect x="31" y="8" width="17" height="17" rx="4"/><rect x="8" y="31" width="17" height="17" rx="4"/><rect x="31" y="31" width="17" height="17" rx="4"/></svg>',
-    both: '<svg class="goal-icon" viewBox="0 0 56 56" aria-hidden="true"><path d="M20 10a3 3 0 1 1 3 3c-1.5 0-3 1-3 3v2M20 18 6 30h28L20 18Z"/><rect x="30" y="34" width="9" height="9" rx="2"/><rect x="42" y="34" width="9" height="9" rx="2"/><rect x="30" y="45" width="9" height="9" rx="2"/><rect x="42" y="45" width="9" height="9" rx="2"/></svg>'
-  };
 
   var STEPS = [
-    { key: "goal", type: "single", title: "What would you like to do?", help: "Pick one.", cols: "cols-1",
+    { key: "goals", type: "multi", min: 1, max: 3, title: "What would you like to do?", help: "Pick all that apply.", cols: "cols-1",
       options: function () {
         return R.goals.map(function (g) {
-          return { id: g.id, label: g.label, sub: g.note, media: ICONS[g.id], textOnly: true };
+          return { id: g.id, label: g.label, sub: g.note, hint: g.hint, media: window.SS.icons.svg(g.id), textOnly: true };
         });
       } },
     { key: "height", type: "single", title: "How tall are you?", help: "Pick the closest.", cols: "cols-5",
@@ -70,6 +66,15 @@
             media: sil.svg({ shape: shapeForFigures(), highlight: [o.id], label: "" }) };
         });
       } },
+    { key: "sizeNeeds", type: "multi", optional: true, cols: "",
+      title: R.sizeQuestion.title, help: R.sizeQuestion.help,
+      show: function () { return (answers.goals || []).indexOf("size") > -1; },
+      max: S.categories.length,
+      options: function () {
+        return S.categories.map(function (c) {
+          return { id: c.id, label: c.name, sub: c.range, media: window.SS.icons.svg(c.icon) };
+        });
+      } },
     { key: "email", type: "email", title: "Where should we send your results?", help: "We'll show them on the next screen too." }
   ];
 
@@ -83,7 +88,8 @@
       '<label class="' + cls + '" for="' + id + '">' +
         (step.type === "multi" ? '<span class="option-check" aria-hidden="true"></span>' : "") +
         (o.textOnly ? '<span><span class="option-label">' + o.label + "</span>" +
-            (o.sub ? ' <span class="tag">' + o.sub + "</span>" : "") + "</span>" + (o.media || "")
+            (o.sub ? ' <span class="tag">' + o.sub + "</span>" : "") +
+            (o.hint ? '<span class="option-sub option-hint">' + o.hint + "</span>" : "") + "</span>" + (o.media || "")
           : (o.media || "") + '<span class="option-label">' + o.label + "</span>" +
             (o.sub ? '<span class="option-sub">' + o.sub + "</span>" : "")) +
       "</label></div>";
@@ -102,16 +108,21 @@
       '<p class="private-note">' + R.results.privateNote + "</p>";
   }
 
+  // Steps with a show() rule only appear when it returns true
+  function steps() { return STEPS.filter(function (s) { return !s.show || s.show(); }); }
+
   function render() {
-    var step = STEPS[current];
+    var list = steps();
+    var step = list[current];
     var body = step.type === "email" ? emailHTML() :
       '<div class="options ' + (step.cols || "") + '">' + step.options().map(function (o) { return optionHTML(step, o); }).join("") + "</div>";
     form.innerHTML =
       '<fieldset class="quiz-step"><legend><h1 tabindex="-1" id="step-title">' + step.title + "</h1></legend>" +
       '<p class="quiz-help">' + step.help + "</p>" + body + "</fieldset>";
 
-    countEl.textContent = (current + 1) + " of " + STEPS.length;
-    fillEl.style.width = ((current + 1) / STEPS.length * 100) + "%";
+    countEl.textContent = (current + 1) + " of " + list.length;
+    fillEl.style.width = ((current + 1) / list.length * 100) + "%";
+    barEl.setAttribute("aria-valuemax", String(list.length));
     barEl.setAttribute("aria-valuenow", String(current + 1));
     backBtn.disabled = current === 0;
     nextBtn.textContent = step.type === "email" ? "See my results" : "Next";
@@ -122,18 +133,27 @@
   }
 
   function update() {
-    var step = STEPS[current];
+    var list = steps(), step = list[current];
     noteEl.textContent = "";
+    countEl.textContent = (current + 1) + " of " + list.length;
+    fillEl.style.width = ((current + 1) / list.length * 100) + "%";
+    barEl.setAttribute("aria-valuemax", String(list.length));
     if (step.type === "single") {
       nextBtn.disabled = !answers[step.key];
     } else if (step.type === "multi") {
       var picked = answers[step.key] || [];
+      var max = step.max || MAX_PICKS;
       form.querySelectorAll('input[name="' + step.key + '"]').forEach(function (i) {
-        i.disabled = !i.checked && picked.length >= MAX_PICKS;
+        i.disabled = !i.checked && picked.length >= max;
       });
-      noteEl.textContent = picked.length + " of " + MAX_PICKS + " picked";
-      nextBtn.disabled = false;
-      nextBtn.textContent = picked.length ? "Next" : "Skip";
+      if (step.min) {
+        nextBtn.disabled = picked.length < step.min;
+        nextBtn.textContent = "Next";
+      } else {
+        if (!step.max) noteEl.textContent = picked.length + " of " + MAX_PICKS + " picked";
+        nextBtn.disabled = false;
+        nextBtn.textContent = picked.length ? "Next" : "Skip";
+      }
     } else {
       nextBtn.disabled = false;
     }
@@ -142,7 +162,7 @@
   form.addEventListener("pointerdown", function () { lastPointer = Date.now(); });
 
   form.addEventListener("change", function (e) {
-    var step = STEPS[current], t = e.target;
+    var step = steps()[current], t = e.target;
     if (step.type === "single" && t.name === step.key) {
       answers[step.key] = t.value;
       store.set("quiz", answers);
@@ -160,10 +180,11 @@
   });
 
   function go() {
-    var step = STEPS[current];
+    var list = steps(), step = list[current];
     if (step.type === "single" && !answers[step.key]) return;
+    if (step.min && (answers[step.key] || []).length < step.min) return;
     window.SS.track("quiz_step_completed", { step: step.key, value: answers[step.key] });
-    if (current < STEPS.length - 1) { current++; render(); }
+    if (current < list.length - 1) { current++; render(); }
   }
 
   function finish() {
@@ -180,14 +201,16 @@
     store.set("quiz", answers);
     nextBtn.disabled = true;
     window.SS.email.submit(value, answers.marketing, answers).then(function () {
-      window.SS.track("quiz_completed", { shape: answers.shape, height: answers.height, goal: answers.goal });
+      if ((answers.goals || []).indexOf("size") === -1) answers.sizeNeeds = [];
+      store.set("quiz", answers);
+      window.SS.track("quiz_completed", { shape: answers.shape, height: answers.height, goals: answers.goals });
       window.location.href = "results.html";
     });
   }
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (STEPS[current].type === "email") finish(); else go();
+    if (steps()[current].type === "email") finish(); else go();
   });
 
   backBtn.addEventListener("click", function () {

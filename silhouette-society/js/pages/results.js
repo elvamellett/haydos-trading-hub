@@ -5,7 +5,7 @@
   var el = document.getElementById("results");
 
   var EXAMPLE = {
-    goal: "shape", height: "5-0-5-2", shape: "pear", side: "flat", torso: "balanced",
+    goals: ["shape", "size"], sizeNeeds: ["small-feet"], height: "5-0-5-2", shape: "pear", side: "flat", torso: "balanced",
     showOff: ["waist"], playDown: ["neck", "thighs", "arms"]
   };
 
@@ -26,7 +26,12 @@
 
   var res = window.SS.outfit.build(a);
   var bandId = res.height.band;
-  var capsule = a.goal === "capsule" || a.goal === "both";
+  var goals = a.goals || (a.goal === "both" ? ["shape", "capsule"] : [a.goal]);
+  var capsule = goals.indexOf("capsule") > -1;
+  var S = window.SS.SIZES;
+  var needs = (a.sizeNeeds || []).map(function (id) {
+    return S.categories.filter(function (c) { return c.id === id; })[0];
+  }).filter(Boolean);
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
@@ -71,6 +76,26 @@
         "</article>";
       }).join("") + "</div>" +
     "</div></section>";
+
+  // 3b. Shop my size (only if they asked for it)
+  if (needs.length) {
+    html +=
+      '<section class="section"><div class="wrap narrow">' +
+        '<p class="eyebrow">Shop my size</p><h2>Brands that stock your size</h2>' +
+        '<div class="size-picks">' + needs.map(function (c) {
+          return "<div>" +
+            '<div class="size-head">' + window.SS.icons.svg(c.icon) +
+              '<div><h3 class="mb-0">' + esc(c.name) + '</h3><p class="eyebrow mb-0">' + esc(c.range) + "</p></div></div>" +
+            '<ul class="link-list">' + c.brands.filter(function (b) { return b.name.charAt(0) !== "["; }).slice(0, 3).map(function (b) {
+              return '<li><a href="shop-my-size.html?need=' + c.id + '">' + esc(b.name) +
+                ' <span class="small muted">' + esc(b.sizes) + "</span></a></li>";
+            }).join("") + "</ul>" +
+          "</div>";
+        }).join("") + "</div>" +
+        '<p class="mt-24"><a class="btn btn-outline" href="shop-my-size.html?need=' +
+          needs.map(function (c) { return c.id; }).join(",") + '">See all brands for your size</a></p>' +
+      "</div></section>";
+  }
 
   // 4. TikTok matched to shape
   html +=
