@@ -19,6 +19,7 @@ Plain HTML, CSS and JavaScript. No backend, logins or payments yet.
 ## Where to edit things
 
 - **All quiz wording, style rules and outfit logic:** `js/data/rules.js`. Edit the text in quotes; leave the ids alone.
+- **Wardrobe guide on the results page (tops, bottoms, rise, coats, shoes, "don't wear together", "stay away from", "want a longer coat?"):** `js/data/wardrobe.js`. Each piece is rated Wear / Try / Skip by rules at the top of its entry — the first matching rule wins.
 - **Shop my size questions and brands:** `js/data/sizes.js`. The shoe follow-up is asked for UK 3 and under or UK 9 and over (`smallMax` / `largeMin`). Copy a brand block to add a brand, or a category to add a new fit option. Every size range there came from a quick web search — check each on the brand's own site and fill in `checked` with the date before going live.
 - **Neckline for "neck and chin":** in `js/data/rules.js`, set `settings.neckLead` to `"turtleneck"` or `"vneck"`.
 - **Colours, fonts, spacing:** the top of `css/styles.css`.
@@ -31,6 +32,10 @@ Plain HTML, CSS and JavaScript. No backend, logins or payments yet.
 css/styles.css            design tokens + all styles (mobile-first)
 js/data/rules.js          ALL editable wording and rules
 js/data/sizes.js          Shop my size categories + brands
+js/data/wardrobe.js       wardrobe guide: every top, bottom, coat and shoe with Wear/Try/Skip rules
+js/lib/conditions.js      the "when" checker shared by all rules
+js/lib/wardrobe.js        rates each piece for a person
+js/lib/garments.js        clothing drawings (SVG)
 js/lib/silhouette.js      draws the body silhouettes as inline SVG
 js/lib/outfit.js          turns quiz answers into rules + outfit (bottom → top → coat → shoe)
 js/lib/storage.js         saves quiz answers on the device   → later: Supabase

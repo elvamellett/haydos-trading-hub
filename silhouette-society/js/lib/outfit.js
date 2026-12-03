@@ -6,13 +6,7 @@ window.SS = window.SS || {};
 (function () {
   function R() { return window.SS.RULES; }
 
-  function matches(when, a) {
-    when = when || {};
-    var pd = a.playDown || [], so = a.showOff || [];
-    if (when.playDownAny && !when.playDownAny.some(function (x) { return pd.indexOf(x) > -1; })) return false;
-    if (when.showOffAny && !when.showOffAny.some(function (x) { return so.indexOf(x) > -1; })) return false;
-    return true;
-  }
+  function matches(when, a) { return window.SS.when(when, a); }
   function first(list, a) {
     for (var i = 0; i < list.length; i++) if (matches(list[i].when, a)) return list[i];
     return list[list.length - 1];

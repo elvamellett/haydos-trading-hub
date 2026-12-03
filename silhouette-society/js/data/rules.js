@@ -152,7 +152,8 @@ window.SS.RULES = {
     { id: "hips",      label: "Hips" },
     { id: "bum",       label: "Bum" },
     { id: "thighs",    label: "Thighs" },
-    { id: "calves",    label: "Calves" }
+    { id: "calves",    label: "Calves" },
+    { id: "ankles",    label: "Ankles" }
   ],
 
   /* =====================================================================
@@ -166,8 +167,17 @@ window.SS.RULES = {
      ===================================================================== */
   outfit: {
 
-    /* 1. BOTTOM — type is one of: wide, straight, slim, skirt */
+    /* 1. BOTTOM — type is one of: wide, flare, straight, slim, skirt */
     bottoms: [
+      { when: { playDownAny: ["hips", "thighs"], torsoIn: ["longer"] },
+        type: "flare", text: "High-waisted flared trousers, hemmed to nearly touch the floor",
+        why: "Fitted through the hip and wider at the hem: it balances your hips and makes your legs look longer." },
+      { when: { playDownAny: ["hips", "thighs"], fitAny: ["short-legs"] },
+        type: "flare", text: "High-waisted flared trousers, hemmed to nearly touch the floor",
+        why: "Fitted through the hip and wider at the hem: it balances your hips and makes your legs look longer." },
+      { when: { playDownAny: ["ankles"], playDownNone: ["calves"], showOffNone: ["legs"] },
+        type: "flare", text: "High-waisted flared trousers, hemmed to nearly touch the floor",
+        why: "A full-length flare covers your ankles and makes your legs look longer." },
       { when: { playDownAny: ["thighs", "hips"], showOffAny: ["ankles"] },
         type: "straight", text: "High-waisted straight-leg trousers, ending just above the ankle",
         why: "A straight leg falls cleanly past your hips and thighs, and the hem shows off your ankles." },
@@ -229,6 +239,8 @@ window.SS.RULES = {
       petite: {
         wide:     { text: "Cropped or waist-length wool jacket",
                     why: "A short jacket keeps your waist on show, so wide trousers don't swamp you." },
+        flare:    { text: "Cropped or waist-length jacket, or a belted coat to the knee",
+                    why: "A short jacket shows off your waist over a flare; if you want a longer coat, cinch it at the waist." },
         straight: { text: "Knee-length coat",
                     why: "A knee-length coat keeps your proportions without cutting your leg." },
         slim:     { text: "Knee-length coat",
@@ -238,12 +250,14 @@ window.SS.RULES = {
       },
       regular: {
         wide:     { text: "[DRAFT: coat for regular height + wide leg]", why: "" },
+        flare:    { text: "[DRAFT: coat for regular height + flare]", why: "" },
         straight: { text: "[DRAFT: coat for regular height + straight leg]", why: "" },
         slim:     { text: "[DRAFT: coat for regular height + slim leg]", why: "" },
         skirt:    { text: "[DRAFT: coat for regular height + skirt]", why: "" }
       },
       tall: {
         wide:     { text: "[DRAFT: coat for tall height + wide leg]", why: "" },
+        flare:    { text: "[DRAFT: coat for tall height + flare]", why: "" },
         straight: { text: "[DRAFT: coat for tall height + straight leg]", why: "" },
         slim:     { text: "[DRAFT: coat for tall height + slim leg]", why: "" },
         skirt:    { text: "[DRAFT: coat for tall height + skirt]", why: "" }
@@ -261,6 +275,9 @@ window.SS.RULES = {
                   why: "A block heel and an open ankle keep the line from leg to foot unbroken." },
       wide:     { text: "Block heel or platform",
                   why: "The extra height lets a very wide leg fall long.",
+                  note: "Hem your trousers so they nearly touch the floor in these shoes." },
+      flare:    { text: "Block heel or platform",
+                  why: "Height under the flare lets the hem fall long.",
                   note: "Hem your trousers so they nearly touch the floor in these shoes." },
       straight: { text: "Pointed heel or flat",
                   why: "A pointed toe carries the line of a straight leg further." },

@@ -74,6 +74,52 @@
       }).join("") + "</div>" +
     "</div></section>";
 
+  // 3a. Wardrobe guide: tops, bottoms, rise, coats, shoes, pairings, avoid list
+  var W = window.SS.WARDROBE, G = window.SS.wardrobe.build(a, res.bottom.type);
+  var L = W.ratingLabels;
+  function cards(group, opts) {
+    opts = opts || {};
+    return '<div class="g-grid' + (opts.tall ? " g-grid-tall" : "") + '">' + group.items.map(function (it) {
+      return '<article class="g-card rate-' + it.rating + '">' +
+        '<div class="g-pic' + (opts.tall ? " g-pic-tall" : "") + '">' + window.SS.garments.svg(it.draw, { shape: a.shape, label: it.name }) + "</div>" +
+        '<div class="g-body"><div class="g-head"><h4>' + esc(it.name) + '</h4><span class="rate rate-' + it.rating + '">' + esc(L[it.rating]) + "</span></div>" +
+        "<p>" + esc(it.why) + "</p></div></article>";
+    }).join("") + "</div>";
+  }
+  function head(id, group) {
+    return '<div class="section-head" id="' + id + '"><h2>' + esc(group.title) + "</h2>" +
+      (group.intro ? '<p class="muted">' + esc(group.intro) + "</p>" : "") + "</div>";
+  }
+
+  html +=
+    '<section class="section"><div class="wrap">' +
+      '<div class="section-head"><p class="eyebrow">Your wardrobe guide</p><h2>What to wear, and what to skip</h2>' +
+      '<ul class="rate-key" aria-label="Rating key">' +
+        '<li><span class="rate rate-wear">' + L.wear + "</span> works for you</li>" +
+        '<li><span class="rate rate-try">' + L.try + "</span> can work, with the tip</li>" +
+        '<li><span class="rate rate-skip">' + L.skip + "</span> stay away</li></ul></div>" +
+      '<nav class="toc g-toc" aria-label="Wardrobe guide sections">' +
+        '<a href="#g-tops">Tops</a><a href="#g-bottoms">Bottoms</a><a href="#g-coats">Coats</a><a href="#g-shoes">Shoes</a><a href="#g-avoid">Avoid</a></nav>' +
+      head("g-tops", G.tops) + cards(G.tops) +
+      head("g-bottoms", G.bottoms) + cards(G.bottoms) +
+      '<h3 class="g-sub">' + esc(G.rises.title) + '</h3><p class="muted">' + esc(G.rises.intro) + "</p>" + cards(G.rises) +
+      (G.hem ? '<div class="callout"><p>' + esc(G.hem) + "</p></div>" : "") +
+      head("g-coats", G.coats) + cards(G.coats, { tall: true }) +
+      '<h3 class="g-sub">' + esc(G.coatShapes.title) + "</h3>" + cards(G.coatShapes, { tall: true }) +
+      (G.longCoat ? '<div class="longcoat dark"><p class="eyebrow">' + esc(G.longCoat.title) + "</p>" +
+        (G.longCoat.intro ? "<p>" + esc(G.longCoat.intro) + "</p>" : "") +
+        "<ul>" + G.longCoat.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></div>" : "") +
+      head("g-shoes", G.shoes) + cards(G.shoes) +
+      '<div class="avoid-grid" id="g-avoid">' +
+        '<div class="card"><h2 class="h3">' + esc(W.pairings.title) + '</h2><ul class="plain-list">' +
+          G.pairings.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></div>" +
+        '<div class="card"><h2 class="h3">' + esc(W.avoid.title) + '</h2><p class="muted small">' + esc(W.avoid.intro) + '</p><ul class="plain-list">' +
+          (G.avoid.length ? G.avoid.map(function (x) {
+            return "<li><strong>" + esc(x.name) + '</strong> <span class="muted">(' + esc(x.kind.toLowerCase()) + ")</span> — " + esc(x.why) + "</li>";
+          }).join("") : "<li>Nothing! Everything works for you with the right tip.</li>") + "</ul></div>" +
+      "</div>" +
+    "</div></section>";
+
   // 3b. Shop my size (only if they asked for it)
   if (needs.length) {
     html +=

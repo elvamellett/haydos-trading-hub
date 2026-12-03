@@ -167,5 +167,5 @@ window.SS = window.SS || {};
     });
   }
 
-  window.SS.silhouette = { svg: svg, hydrate: hydrate, shapes: Object.keys(FRONT), profiles: Object.keys(SIDE) };
+  window.SS.silhouette = { svg: svg, hydrate: hydrate, frontPaths: frontPaths, geometry: FRONT, shapes: Object.keys(FRONT), profiles: Object.keys(SIDE) };
 })();
