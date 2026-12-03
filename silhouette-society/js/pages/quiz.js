@@ -97,7 +97,7 @@
       "</div>" +
       '<label class="check" for="q-marketing">' +
         '<input type="checkbox" id="q-marketing" name="marketing"' + (answers.marketing ? " checked" : "") + ">" +
-        "<span>Yes, send me style tips and news from Silhouette Society. (Optional — you can unsubscribe any time.)</span>" +
+        "<span>Yes, send me style tips and news from The Silhouette Society. (Optional — you can unsubscribe any time.)</span>" +
       "</label>" +
       '<p class="private-note">' + R.results.privateNote + "</p>";
   }

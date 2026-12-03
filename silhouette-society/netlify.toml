@@ -1,4 +1,4 @@
-# Netlify settings for the Silhouette Society draft.
+# Netlify settings for The Silhouette Society draft.
 # In Netlify, set "Base directory" to: silhouette-society
 [build]
   publish = "."

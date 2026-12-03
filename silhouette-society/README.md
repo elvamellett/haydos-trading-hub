@@ -1,4 +1,6 @@
-# Silhouette Society — first draft
+# The Silhouette Society (thesilhouettesociety.com) — first draft
+
+Website: https://thesilhouettesociety.com
 
 Plain HTML, CSS and JavaScript. No backend, logins or payments yet.
 

@@ -1,5 +1,5 @@
 /* =====================================================================
-   SILHOUETTE SOCIETY — STYLE RULES (edit the wording here)
+   THE SILHOUETTE SOCIETY — STYLE RULES (edit the wording here)
    ---------------------------------------------------------------------
    Everything the quiz asks and everything the results page says lives
    in this one file. You can change any text in quotes without touching

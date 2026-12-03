@@ -26,7 +26,7 @@ window.SS = window.SS || {};
     header.className = "site-header";
     header.innerHTML =
       '<div class="wrap header-inner">' +
-        '<a class="logo" href="' + root + 'index.html">Silhouette <em>Society</em></a>' +
+        '<a class="logo" href="' + root + 'index.html"><span>The Silhouette <em>Society</em></span></a>' +
         '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">' +
           '<span class="menu-icon" aria-hidden="true"></span><span class="sr-only">Menu</span></button>' +
         '<nav id="site-nav" class="site-nav" aria-label="Main">' + nav("nav-link") + "</nav>" +
@@ -45,12 +45,12 @@ window.SS = window.SS || {};
     footer.className = "site-footer";
     footer.innerHTML =
       '<div class="wrap">' +
-        '<p class="logo logo-light">Silhouette <em>Society</em></p>' +
+        '<p class="logo logo-light"><span>The Silhouette <em>Society</em></span></p>' +
         '<p class="footer-tag">Dress for your shape. Not the trend.</p>' +
         '<nav class="footer-nav" aria-label="Footer">' + nav("footer-link") +
           '<a class="footer-link" href="' + root + 'index.html#membership">Membership</a>' +
         "</nav>" +
-        '<p class="footer-small">© <span data-year></span> Silhouette Society · [CONTACT EMAIL] · ' +
+        '<p class="footer-small">© <span data-year></span> The Silhouette Society · [CONTACT EMAIL] · ' +
           '<a class="footer-link-inline" href="#">[PRIVACY POLICY]</a> · ' +
           '<a class="footer-link-inline" href="#">[TERMS]</a></p>' +
       "</div>";
